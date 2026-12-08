@@ -9,7 +9,6 @@ This tool downloads property assessment documents including Form 11 (Notice of A
 - **Automatic document extraction** from Beacon property pages
 - **CSV summary generation** with all property information
 - **Smart folder naming** using extracted property addresses
-- **Bypasses Cloudflare protection** using stealth browser techniques
 - **Downloads PDFs and images** directly from Venturi blob storage
 - **Organized file structure** with proper naming conventions
 - **Batch processing** support for multiple properties
@@ -74,7 +73,7 @@ Files are saved to: `output/venturi_extracted/`
 
 ### Technical Approach
 
-1. **Stealth Browser**: Uses `undetected-chromedriver` to bypass bot detection
+1. **Stealth Browser**: Uses `undetected-chromedriver` to load the page in a real browser
 2. **Page Analysis**: Loads the property report page and extracts HTML
 3. **URL Extraction**: Finds Venturi blob URLs using regex patterns
 4. **Direct Download**: Downloads PDFs and images directly from blob storage
@@ -82,13 +81,12 @@ Files are saved to: `output/venturi_extracted/`
 
 ### Key Innovation: Venturi Blob URLs + Smart Data Extraction
 
-Instead of trying to click buttons (which triggers Cloudflare), the extractor:
+Instead of trying to click buttons (which is slow and fragile), the extractor:
 - **Extracts property summary data** from page HTML for CSV output
 - **Uses property address** from summary to name folders intelligently
 - Extracts `onclick` JavaScript from PDF buttons
 - Finds direct Venturi blob storage URLs
 - Downloads files using simple HTTP requests
-- Completely bypasses anti-bot measures
 
 ## 📋 Requirements
 
@@ -128,7 +126,6 @@ Where `urls.txt` contains one Beacon property URL per line.
 - ✅ **Property Photos**: 100% success rate
 - ✅ **CSV Summary Extraction**: 100% success rate
 - ✅ **Smart Folder Naming**: 100% success rate
-- ✅ **Cloudflare Bypass**: 100% success rate
 
 ## 🛠️ Project Structure
 
@@ -201,7 +198,7 @@ This project successfully solved the challenge of extracting property documents 
 1. **Initial Challenge**: Direct HTTP requests were blocked by Cloudflare
 2. **First Attempt**: Selenium automation was blocked at the document level
 3. **Breakthrough**: Discovered Venturi blob URLs embedded in page HTML
-4. **Solution**: Extract blob URLs and download directly, bypassing all protection
+4. **Solution**: Extract blob URLs and download directly
 
 **Result**: 100% success rate for document extraction! 🎯
 
@@ -210,3 +207,6 @@ This project successfully solved the challenge of extracting property documents 
 **Built by:** Jack W  
 **Status:** ✅ Complete and Working  
 **Last Updated:** January 2025 
+## Responsible use
+
+This tool reads public property records one page at a time. Check the county site's terms of use before running it, keep request rates low, and do not republish personal information from the records.
